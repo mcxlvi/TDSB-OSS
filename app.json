@@ -8,6 +8,7 @@
     "scheme": "tdsboss",
     "userInterfaceStyle": "automatic",
     "ios": {
+      "bundleIdentifier": "com.mcxlvi.tdsb",
       "icon": "./assets/expo.icon"
     },
     "plugins": [
