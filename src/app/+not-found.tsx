@@ -3,8 +3,6 @@ import { font, offset } from "@expo/ui/swift-ui/modifiers";
 import { Stack, useRouter } from "expo-router";
 
 export default function NotFound() {
-  const router = useRouter();
-
   return (
     <>
       <Stack.Screen options={{ title: "Not Found" }} />
