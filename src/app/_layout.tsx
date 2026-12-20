@@ -1,6 +1,7 @@
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from "expo-router";
 import { useColorScheme } from "react-native";
-import { SessionProvider } from "@/auth/session-context";
+
+import { SessionProvider, useSession } from "@/auth/session-context";
 import SplashScreenController from "@/components/splash-screen-controller";
 
 export default function RootLayout() {
@@ -17,9 +18,18 @@ export default function RootLayout() {
 }
 
 function RootNavigator() {
+  const { isLoading, session } = useSession();
+
+  if (isLoading) return null;
+
   return (
-    <Stack screenOptions={{ headerBackButtonDisplayMode: "minimal" }}>
-      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+    <Stack screenOptions={{ headerBackButtonDisplayMode: "minimal", headerShown: false }}>
+      <Stack.Protected guard={!!session}>
+        <Stack.Screen name="(app)" />
+      </Stack.Protected>
+      <Stack.Protected guard={!session}>
+        <Stack.Screen name="(auth)" />
+      </Stack.Protected>
     </Stack>
   );
 }

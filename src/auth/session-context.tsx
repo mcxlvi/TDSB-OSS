@@ -1,5 +1,6 @@
-import { useStorageState } from "@/lib/useStorageState";
 import { createContext, use, type PropsWithChildren } from "react";
+
+import { useStorageState } from "@/lib/useStorageState";
 
 const AuthContext = createContext<{
   signIn: () => void;
@@ -23,7 +24,9 @@ export function SessionProvider({ children }: PropsWithChildren) {
   return (
     <AuthContext.Provider
       value={{
-        signIn: () => {},
+        signIn: () => {
+          setSession("test");
+        },
         signOut: () => {
           setSession(null);
         },
