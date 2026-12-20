@@ -1,7 +1,6 @@
 import { useSession } from "@/auth/session-context";
-import { Button, Host, List, NavigationStack, Text } from "@expo/ui/swift-ui";
+import { Button, Host, List, NavigationStack } from "@expo/ui/swift-ui";
 import { navigationTitle } from "@expo/ui/swift-ui/modifiers";
-import { router } from "expo-router";
 
 export default function More() {
   const { signOut } = useSession();

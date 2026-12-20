@@ -10,10 +10,7 @@ export default function SignIn() {
     <Host style={{ flex: 1 }}>
       <NavigationStack>
         <List modifiers={[navigationTitle("Sign In")]}>
-          <Button
-            label="Sign In"
-            onPress={signIn}
-          />
+          <Button label="Sign In" onPress={signIn} />
         </List>
       </NavigationStack>
     </Host>
