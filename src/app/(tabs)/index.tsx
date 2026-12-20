@@ -1,7 +1,7 @@
 import { Host, List, NavigationStack, Text } from "@expo/ui/swift-ui";
 import { navigationTitle } from "@expo/ui/swift-ui/modifiers";
 
-export default function Index() {
+export default function Home() {
   return (
     <Host style={{ flex: 1 }}>
       <NavigationStack>
