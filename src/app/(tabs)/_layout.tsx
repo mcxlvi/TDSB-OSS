@@ -1,6 +1,6 @@
 import { NativeTabs } from "expo-router/native-tabs";
 
-export default function TabLayout() {
+export default function TabsLayout() {
   return (
     <NativeTabs>
       <NativeTabs.Trigger name="index">
