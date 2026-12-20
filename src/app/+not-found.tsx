@@ -1,6 +1,6 @@
 import { Host, Text, VStack } from "@expo/ui/swift-ui";
 import { font, offset } from "@expo/ui/swift-ui/modifiers";
-import { Stack, useRouter } from "expo-router";
+import { Stack } from "expo-router";
 
 export default function NotFound() {
   return (
