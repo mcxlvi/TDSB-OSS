@@ -19,16 +19,17 @@ export default function RootLayout() {
 
 function RootNavigator() {
   const { isLoading, session } = useSession();
-
   if (isLoading) return null;
+
+  const isLoggedIn = !!session;
 
   return (
     <Stack screenOptions={{ headerBackButtonDisplayMode: "minimal", headerShown: false }}>
-      <Stack.Protected guard={!!session}>
-        <Stack.Screen name="(app)" />
-      </Stack.Protected>
-      <Stack.Protected guard={!session}>
+      <Stack.Protected guard={!isLoggedIn}>
         <Stack.Screen name="(auth)" />
+      </Stack.Protected>
+      <Stack.Protected guard={isLoggedIn}>
+        <Stack.Screen name="(app)" />
       </Stack.Protected>
     </Stack>
   );
