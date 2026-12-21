@@ -1,4 +1,4 @@
-import { API_BASE_URL, CLIENT_ID, SIGN_IN_PATH, SIGN_OUT_PATH } from "@/constants/api-config";
+import { API_BASE_URL, CLIENT_ID, GET_USER_INFO_PATH, SIGN_IN_PATH, SIGN_OUT_PATH } from "@/constants/api-config";
 
 export async function signIn(username: string, password: string): Promise<string> {
   const response = await fetch(API_BASE_URL + SIGN_IN_PATH, {
@@ -34,4 +34,21 @@ export async function signOut(token: string): Promise<void> {
   if (!response.ok) {
     throw new Error(`Failed to sign out: ${response.status}`);
   }
+}
+
+export async function getUserInfo(token: string): Promise<any> {
+  const response = await fetch(API_BASE_URL + GET_USER_INFO_PATH, {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "X-Client-App-Info": CLIENT_ID,
+    },
+  });
+
+  if (!response.ok) {
+    throw new Error(`Failed to get user info: ${response.status}`);
+  }
+
+  const data = await response.json();
+  return data;
 }
