@@ -4,10 +4,11 @@ import { useEffect, useState } from "react";
 
 import { useSession } from "@/auth/session-context";
 import { getUserInfo } from "@/lib/api";
+import { UserInfo } from "@/types/user";
 
 export default function Home() {
   const { session } = useSession();
-  const [userInfo, setUserInfo] = useState<any>(null);
+  const [userInfo, setUserInfo] = useState<UserInfo | null>(null);
 
   useEffect(() => {
     if (!session) return;
@@ -19,7 +20,7 @@ export default function Home() {
     <Host style={{ flex: 1 }}>
       <NavigationStack>
         <List modifiers={[navigationTitle("Home")]}>
-          <Text>Welcome {userInfo?.SchoolCodeList[0].StudentInfo.FirstName || "User"}</Text>
+          <Text>Welcome {userInfo?.firstName || "User"}</Text>
         </List>
       </NavigationStack>
     </Host>

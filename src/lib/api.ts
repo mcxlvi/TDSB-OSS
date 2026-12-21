@@ -1,4 +1,13 @@
-import { API_BASE_URL, CLIENT_ID, GET_USER_INFO_PATH, SIGN_IN_PATH, SIGN_OUT_PATH } from "@/constants/api-config";
+import {
+  API_BASE_URL,
+  CLIENT_ID,
+  GET_USER_INFO_PATH,
+  SIGN_IN_PATH,
+  SIGN_OUT_PATH,
+} from "@/constants/api-config";
+import { normalizeBirthDate } from "@/lib/utils";
+import { ApiUserInfo } from "@/types/api";
+import { UserInfo } from "@/types/user";
 
 export async function signIn(username: string, password: string): Promise<string> {
   const response = await fetch(API_BASE_URL + SIGN_IN_PATH, {
@@ -36,7 +45,7 @@ export async function signOut(token: string): Promise<void> {
   }
 }
 
-export async function getUserInfo(token: string): Promise<any> {
+export async function getRawUserInfo(token: string): Promise<ApiUserInfo> {
   const response = await fetch(API_BASE_URL + GET_USER_INFO_PATH, {
     method: "GET",
     headers: {
@@ -49,6 +58,37 @@ export async function getUserInfo(token: string): Promise<any> {
     throw new Error(`Failed to get user info: ${response.status}`);
   }
 
-  const data = await response.json();
+  const data: ApiUserInfo = await response.json();
   return data;
+}
+
+// Makes getting user info a bit easier
+export async function getUserInfo(token: string): Promise<UserInfo> {
+  const apiUserInfo = await getRawUserInfo(token);
+
+  if (apiUserInfo.SchoolCodeList.length === 0 || apiUserInfo.SchoolList.length === 0) {
+    throw new Error("User has no schools.");
+  }
+  const studentInfo = apiUserInfo.SchoolCodeList[0].StudentInfo;
+
+  const birthDate =
+    normalizeBirthDate(studentInfo.BirthDate) ||
+    normalizeBirthDate(apiUserInfo.StudentInfo.BirthDate) ||
+    normalizeBirthDate(apiUserInfo.BirthDate);
+
+  return {
+    userId: apiUserInfo.UserId,
+    firstName: studentInfo.FirstName || apiUserInfo.StudentInfo.FirstName || apiUserInfo.FirstName,
+    lastName: studentInfo.LastName || apiUserInfo.StudentInfo.LastName || apiUserInfo.LastName,
+    email: apiUserInfo.Email,
+    birthDate,
+    age: studentInfo.Age || apiUserInfo.StudentInfo.Age || apiUserInfo.Age,
+    gender: studentInfo.Gender || apiUserInfo.StudentInfo.Gender || apiUserInfo.Gender,
+    grade: studentInfo.CurrentGradeLevel || apiUserInfo.StudentInfo.CurrentGradeLevel || "",
+    schoolCode: apiUserInfo.SchoolCodeList[0].SchoolCode,
+    schoolName: apiUserInfo.SchoolList[0].SchoolName,
+    schoolYearStart: apiUserInfo.SchoolList[0].SchoolSetting.SessionStart,
+    schoolYearEnd: apiUserInfo.SchoolList[0].SchoolSetting.SessionEnd,
+    isStudent: apiUserInfo.IsStudent,
+  };
 }

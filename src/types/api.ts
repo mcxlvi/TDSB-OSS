@@ -1,0 +1,163 @@
+// My types mapping of the API with the help of https://github.com/Badbird5907/TDSB-Connects-API/wiki
+
+export type ApiUserInfo = {
+  /** ID of the user (student ID) */
+  UserId: string;
+  /** Username of the user in `LAST NAME, FIRST NAME` format */
+  UserName: string;
+  /** List of user roles */
+  Role: number[];
+  /** List of user school codes (also contains student info???) */
+  SchoolCodeList: ApiSchoolCode[];
+  /** List of user schools */
+  SchoolList: ApiSchool[];
+  /** Email of the user */
+  Email: string;
+  /** Department of the user (possibly school) */
+  Department: string;
+  /** List of principal emails (empty on mine) */
+  PrincipalEmailsList: unknown[];
+  /** List of vice principal emails (empty on mine) */
+  VicePrincipalEmailsList: unknown[];
+  /** List of superintendent emails (empty on mine) */
+  SuperintendentEmailsList: unknown[];
+  /** Gender of the user (empty on mine) */
+  Gender: string;
+  /** Age of the user (empty on mine) */
+  Age: string;
+  /** Desire2Learn User ID (?) */
+  D2LUserId: number;
+  /** Trillium Person ID (empty on mine) */
+  TrilliumPersonId: string;
+  /** First name of the user (empty on mine) */
+  FirstName: string;
+  /** Last name of the user (empty on mine) */
+  LastName: string;
+  /** Date of birth of the user (0001-01-01T00:00:00 on mine) */
+  BirthDate: string;
+  /** Picture of the user (null on mine) */
+  Picture: unknown;
+  /** Thumbnail of the user (null on mine) */
+  Thumbnail: unknown;
+  /** List of user navigation menus (for each school ?) */
+  UserNavMenus: ApiUserNavMenu[];
+  /** List of user feature permissions (not sure purpose) */
+  UserFeaturePermissions: ApiUserFeaturePermission[];
+  /** Information of the student (all null on mine) */
+  StudentInfo: ApiStudentInfo;
+  /** Whether the user is a staff */
+  IsStaff: boolean;
+  /** Whether the user is a Soe (whatever that means) */
+  IsSoe: boolean;
+  /** Whether the user is a student */
+  IsStudent: boolean;
+  /** Timetable cache of user (?) */
+  TimetableCache: string;
+};
+
+/** Contains student information for some reason??? */
+export type ApiSchoolCode = {
+  /** Role ID of the school (?) */
+  AssignedRoleId: number;
+  /** School code of the school */
+  SchoolCode: string;
+  /** Information of the student */
+  StudentInfo: ApiStudentInfo;
+};
+
+export type ApiStudentInfo = {
+  /** PersonId of the student (not sure where it comes from) */
+  PersonId: string | null;
+  /** Last name of the student */
+  LastName: string | null;
+  /** First name of the student */
+  FirstName: string | null;
+  /** Gender of the student, e.g. "Male" */
+  Gender: string | null;
+  /** Date of Birth in `dd/mm/yy` format, e.g. `01/JAN/2000` */
+  BirthDate: string | null;
+  /** Age in `<years> yrs <months> mth` format, e.g. `12 yrs 2 mth` */
+  Age: string | null;
+  /** Year track of the student ("null" on mine) */
+  SchoolYearTrack: string | null;
+  /** Current grade level of the student, e.g. `10` */
+  CurrentGradeLevel: string | null;
+};
+
+export type ApiSchool = {
+  /** School code of the school */
+  SchoolCode: number;
+  /** Name of the school */
+  SchoolName: string;
+  /** Whether the student is onboard the school (?) */
+  IsOnboard: boolean;
+  /** Setting of the school */
+  SchoolSetting: ApiSchoolSetting;
+};
+
+export type ApiSchoolSetting = {
+  /** ID of the school setting (not sure what it means) */
+  Id: number;
+  /** School code of the school (empty on mine) */
+  SchoolCode: string;
+  /** Year start and end of the current session in `YYYYYYYY` format, e.g. `20262027` */
+  CurrentSession: string;
+  /** Year track of the school, e.g. `Regular` */
+  SchoolYearTrack: string;
+  /** Start date of the current session in `YYYY-MM-DDTHH:mm:ss` format, e.g. `2026-08-01T00:00:00` */
+  SessionStart: string;
+  /** End date of the current session in `YYYY-MM-DDTHH:mm:ss` format, e.g. `2027-07-31T23:59:59` */
+  SessionEnd: string;
+};
+
+export type ApiUserNavMenu = {
+  /** School code of the school */
+  SchoolCode: string;
+  /** Role ID of the user */
+  UserRoleId: number;
+  /** List of user menus */
+  UserMenus: ApiUserMenu[];
+};
+
+export type ApiUserMenu = {
+  /** ID of the menu */
+  Id: number;
+  /** Title of the menu, e.g. `Home` */
+  Title: string;
+  /** Icon source of the menu, e.g. `md-home` */
+  IconSource: string;
+  /** Launch background color of the menu */
+  LaunchBackgroundColor: string;
+  /** Target type of the menu (null on mine) */
+  TargetType: unknown;
+  /** Target type parameter of the menu (null on mine) */
+  TargetTypeParameter: unknown;
+  /** Required permission for the menu, e.g. `Read` */
+  RequiredPermissionName: string;
+  /** Display order of the menu */
+  DisplayOrder: number;
+  /** Whether to show the menu in the bottom toolbar */
+  ShowInBottomToolBar: boolean;
+  /** Whether to show the menu in the launch pad */
+  ShowInLaunchPad: boolean;
+  /** Whether to show the menu in the menu */
+  ShowInMenu: boolean;
+  /** Whether to open the menu in the browser */
+  OpenInBrowser: boolean;
+  /** Browser URL of the menu (empty on mine) */
+  BrowserUrl: string;
+};
+
+export type ApiUserFeaturePermission = {
+  /** Role ID of the user */
+  UserRoleId: number;
+  /** List of user feature permissions (again) */
+  UserFeaturePermissions: ApiUserFeaturePermission2[];
+};
+
+export type ApiUserFeaturePermission2 = {
+  /** ID of the feature */
+  FeatureId: number;
+  /** ID of the permission type */
+  PermissionTypeId: number;
+};
