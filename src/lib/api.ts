@@ -1,0 +1,37 @@
+import { API_BASE_URL, CLIENT_ID, SIGN_IN_PATH, SIGN_OUT_PATH } from "@/constants/api-config";
+
+export async function signIn(username: string, password: string): Promise<string> {
+  const response = await fetch(API_BASE_URL + SIGN_IN_PATH, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/x-www-form-urlencoded",
+      "X-Client-App-Info": CLIENT_ID,
+    },
+    body: new URLSearchParams({
+      grant_type: "password",
+      username,
+      password,
+    }).toString(),
+  });
+
+  if (!response.ok) {
+    throw new Error(`Failed to sign in: ${response.status}`);
+  }
+
+  const data = await response.json();
+  return data.access_token;
+}
+
+export async function signOut(token: string): Promise<void> {
+  const response = await fetch(API_BASE_URL + SIGN_OUT_PATH, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "X-Client-App-Info": CLIENT_ID,
+    },
+  });
+
+  if (!response.ok) {
+    throw new Error(`Failed to sign out: ${response.status}`);
+  }
+}

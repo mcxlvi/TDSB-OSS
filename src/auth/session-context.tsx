@@ -1,10 +1,11 @@
 import { createContext, use, type PropsWithChildren } from "react";
 
+import { signIn, signOut } from "@/lib/api";
 import { useStorageState } from "@/lib/useStorageState";
 
 const AuthContext = createContext<{
-  signIn: () => void;
-  signOut: () => void;
+  signIn: (username: string, password: string) => Promise<void>;
+  signOut: () => Promise<void>;
   session?: string | null;
   isLoading: boolean;
 } | null>(null);
@@ -24,10 +25,14 @@ export function SessionProvider({ children }: PropsWithChildren) {
   return (
     <AuthContext.Provider
       value={{
-        signIn: () => {
-          setSession("test");
+        signIn: async (username, password) => {
+          const token = await signIn(username, password);
+          setSession(token);
         },
-        signOut: () => {
+        signOut: async () => {
+          if (session) {
+            await signOut(session);
+          }
           setSession(null);
         },
         session,
