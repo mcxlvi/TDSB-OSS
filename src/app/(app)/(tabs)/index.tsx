@@ -13,7 +13,18 @@ export default function Home() {
   useEffect(() => {
     if (!session) return;
 
-    getUserInfo(session).then(setUserInfo)
+    let canceled = false;
+
+    async function loadUserInfo(token: string) {
+      const userInfo = await getUserInfo(token);
+      if (!canceled) setUserInfo(userInfo);
+    }
+
+    loadUserInfo(session);
+
+    return () => {
+      canceled = true;
+    };
   }, [session]);
 
   return (

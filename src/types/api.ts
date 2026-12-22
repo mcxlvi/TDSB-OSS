@@ -1,5 +1,6 @@
 // My types mapping of the API with the help of https://github.com/Badbird5907/TDSB-Connects-API/wiki
 
+/** Returned by `/api/Account/GetUserInfo` */
 export type ApiUserInfo = {
   /** ID of the user (student ID) */
   UserId: string;
@@ -160,4 +161,56 @@ export type ApiUserFeaturePermission2 = {
   FeatureId: number;
   /** ID of the permission type */
   PermissionTypeId: number;
+};
+
+/** Returned by `/api/Announcement/D2L/GetNews/<school id>/filter/Published/skip/<start>/take/<end>/sort/0` */
+export type ApiAnnouncement = {
+  /** School code of the announcement (zero on mine) */
+  SchoolCode: number;
+  /** Org unit ID of the announcement */
+  OrgUnitId: number;
+  /** Access token of the announcement (null on mine) */
+  AccessToken: unknown;
+  /** The actual news item */
+  NewsItem: ApiNewsItem;
+};
+
+export type ApiNewsItem = {
+  /** ID of the news item */
+  Id: number;
+  /** Whether the news item is hidden */
+  IsHidden: boolean;
+  /** Attachments of the news item */
+  Attachments: unknown[];
+  /** Title of the news item */
+  Title: string;
+  /** Body of the news item */
+  Body: ApiNewsItemBody;
+  /** Start date of the news item in `YYYY-MM-DDTHH:mm:ssZ` format, e.g. `2026-12-01T12:30:00Z` */
+  StartDate: string;
+  /** End date of the news item in `YYYY-MM-DDTHH:mm:ssZ` format, e.g. `2026-12-01T12:30:00Z` */
+  EndDate: string | null;
+  /** Whether the news item is global (not sure) */
+  IsGlobal: boolean;
+  /** Whether the news item is published */
+  IsPublished: boolean;
+  /** Who created the news item */
+  CreatedBy: number;
+  /** When the news item was created in `YYYY-MM-DDTHH:mm:ssZ` format, e.g. `2026-12-01T12:30:00Z` */
+  CreatedDate: string;
+  /** Who last modified the news item */
+  LastModifiedBy: number | null;
+  /** When the news item was last modified in `YYYY-MM-DDTHH:mm:ssZ` format, e.g. `2026-12-01T12:30:00Z` */
+  LastModifiedDate: string;
+  /** Whether the news item is only shown in course offerings (not sure where it's used) */
+  ShowOnlyInCourseOfferings: boolean;
+  /** Whether the author info is shown */
+  IsAuthorInfoShown: boolean;
+};
+
+export type ApiNewsItemBody = {
+  /** The text content of the news item */
+  Text: string;
+  /** The HTML content of the news item */
+  Html: string;
 };

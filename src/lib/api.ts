@@ -1,12 +1,14 @@
 import {
   API_BASE_URL,
   CLIENT_ID,
+  GET_SCHOOL_ANNOUNCEMENTS_PATH,
   GET_USER_INFO_PATH,
   SIGN_IN_PATH,
   SIGN_OUT_PATH,
 } from "@/constants/api-config";
-import { normalizeBirthDate } from "@/lib/utils";
-import { ApiUserInfo } from "@/types/api";
+import { normalizeBirthDate, stripLeadingZeros } from "@/lib/utils";
+import { ApiAnnouncement, ApiUserInfo } from "@/types/api";
+import { SchoolNews } from "@/types/school";
 import { UserInfo } from "@/types/user";
 
 export async function signIn(username: string, password: string): Promise<string> {
@@ -91,4 +93,57 @@ export async function getUserInfo(token: string): Promise<UserInfo> {
     schoolYearEnd: apiUserInfo.SchoolList[0].SchoolSetting.SessionEnd,
     isStudent: apiUserInfo.IsStudent,
   };
+}
+
+export async function getRawSchoolAnnouncements(
+  token: string,
+  schoolCode: string,
+  start: number,
+  end: number,
+): Promise<ApiAnnouncement[]> {
+  const response = await fetch(
+    API_BASE_URL + GET_SCHOOL_ANNOUNCEMENTS_PATH(schoolCode, start, end),
+    {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "X-Client-App-Info": CLIENT_ID,
+      },
+    },
+  );
+
+  if (!response.ok) {
+    throw new Error(`Failed to get school announcements: ${response.status}`);
+  }
+
+  const data: ApiAnnouncement[] = await response.json();
+  return data;
+}
+
+export async function getSchoolNews(
+  token: string,
+  schoolCode: string,
+  start: number,
+  end: number,
+): Promise<SchoolNews[]> {
+  // https://github.com/Badbird5907/TDSB-Connects-API/wiki/Announcements#announcements
+  const strippedSchoolCode = stripLeadingZeros(schoolCode);
+
+  const apiAnnouncements = await getRawSchoolAnnouncements(token, strippedSchoolCode, start, end);
+
+  if (apiAnnouncements.length === 0) {
+    throw new Error("School has no announcements.");
+  }
+
+  const schoolNews: SchoolNews[] = apiAnnouncements.map((announcement) => {
+    const newsItem = announcement.NewsItem;
+    return {
+      title: newsItem.Title,
+      body: newsItem.Body.Text || newsItem.Body.Html,
+      bodyType: newsItem.Body.Text ? "text" : "html",
+      publishedDate: newsItem.StartDate,
+    };
+  });
+
+  return schoolNews;
 }

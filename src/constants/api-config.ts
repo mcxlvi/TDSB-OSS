@@ -6,3 +6,6 @@ export const SIGN_IN_PATH = "/token";
 export const SIGN_OUT_PATH = "/api/Account/LogOut";
 
 export const GET_USER_INFO_PATH = "/api/Account/GetUserInfo";
+
+export const GET_SCHOOL_ANNOUNCEMENTS_PATH = (schoolCode: string, start: number, end: number) =>
+  `/api/Announcement/D2L/GetNews/${schoolCode}/filter/Published/skip/${start}/take/${end}/sort/0`;
