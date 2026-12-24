@@ -1,3 +1,4 @@
+import { useQueryClient } from "@tanstack/react-query";
 import { createContext, use, type PropsWithChildren } from "react";
 
 import { signIn, signOut } from "@/lib/api";
@@ -21,6 +22,7 @@ export function useSession() {
 
 export function SessionProvider({ children }: PropsWithChildren) {
   const [[isLoading, session], setSession] = useStorageState("session");
+  const queryClient = useQueryClient();
 
   return (
     <AuthContext.Provider
@@ -34,6 +36,7 @@ export function SessionProvider({ children }: PropsWithChildren) {
             await signOut(session);
           }
           setSession(null);
+          queryClient.clear();
         },
         session,
         isLoading,
