@@ -1,39 +1,31 @@
 import { Host, List, NavigationStack, Section, Text, VStack } from "@expo/ui/swift-ui";
 import { font, listSectionSpacing, navigationTitle } from "@expo/ui/swift-ui/modifiers";
-import { useEffect, useState } from "react";
 
 import { useSession } from "@/auth/session-context";
-import { getSchoolNews, getUserInfo } from "@/lib/api";
-import { SchoolNews } from "@/types/school";
+import { useUserInfo } from "@/hooks/useUserInfo";
+import { getSchoolNews } from "@/lib/api";
+import { useQuery } from "@tanstack/react-query";
 
 export default function News() {
   const { session } = useSession();
-  const [schoolNews, setSchoolNews] = useState<SchoolNews[] | null>(null);
+  const userInfoQuery = useUserInfo();
+  const userInfo = userInfoQuery.data;
 
-  useEffect(() => {
-    if (!session) return;
-
-    let canceled = false;
-
-    async function loadSchoolNews(token: string) {
-      const userInfo = await getUserInfo(token);
-      const schoolNews = await getSchoolNews(token, userInfo.schoolCode, 0, 10);
-
-      if (!canceled) setSchoolNews(schoolNews);
-    }
-
-    loadSchoolNews(session);
-
-    return () => {
-      canceled = true;
-    };
-  }, [session]);
+  const { data } = useQuery({
+    queryKey: ["schoolNews", userInfo?.userId, userInfo?.schoolCode],
+    queryFn: async () => {
+      if (!session || !userInfo?.schoolCode)
+        throw new Error("Not signed in or user has no schools.");
+      return getSchoolNews(session, userInfo.schoolCode, 0, 10);
+    },
+    enabled: !!session && !!userInfo?.schoolCode,
+  });
 
   return (
     <Host style={{ flex: 1 }}>
       <NavigationStack>
         <List modifiers={[navigationTitle("News"), listSectionSpacing("compact")]}>
-          {schoolNews?.map((newsItem) => (
+          {data?.map((newsItem) => (
             <Section key={newsItem.title}>
               <VStack alignment="leading" spacing={8}>
                 <Text modifiers={[font({ textStyle: "headline" })]}>{newsItem.title}</Text>
