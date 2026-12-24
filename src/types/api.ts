@@ -40,7 +40,7 @@ export type ApiUserInfo = {
   Picture: unknown;
   /** Thumbnail of the user (null on mine) */
   Thumbnail: unknown;
-  /** List of user navigation menus (for each school ?) */
+  /** List of user navigation menus (for each school?) */
   UserNavMenus: ApiUserNavMenu[];
   /** List of user feature permissions (not sure purpose) */
   UserFeaturePermissions: ApiUserFeaturePermission[];
@@ -73,7 +73,7 @@ export type ApiStudentInfo = {
   LastName: string | null;
   /** First name of the student */
   FirstName: string | null;
-  /** Gender of the student, e.g. "Male" */
+  /** Gender of the student */
   Gender: string | null;
   /** Date of Birth in `dd/mm/yy` format, e.g. `01/JAN/2000` */
   BirthDate: string | null;
@@ -81,7 +81,7 @@ export type ApiStudentInfo = {
   Age: string | null;
   /** Year track of the student ("null" on mine) */
   SchoolYearTrack: string | null;
-  /** Current grade level of the student, e.g. `10` */
+  /** Current grade level of the student */
   CurrentGradeLevel: string | null;
 };
 
@@ -105,9 +105,9 @@ export type ApiSchoolSetting = {
   CurrentSession: string;
   /** Year track of the school, e.g. `Regular` */
   SchoolYearTrack: string;
-  /** Start date of the current session in `YYYY-MM-DDTHH:mm:ss` format, e.g. `2026-08-01T00:00:00` */
+  /** Start date of the current session in `YYYY-MM-DDTHH:mm:ss` format */
   SessionStart: string;
-  /** End date of the current session in `YYYY-MM-DDTHH:mm:ss` format, e.g. `2027-07-31T23:59:59` */
+  /** End date of the current session in `YYYY-MM-DDTHH:mm:ss` format */
   SessionEnd: string;
 };
 
@@ -123,7 +123,7 @@ export type ApiUserNavMenu = {
 export type ApiUserMenu = {
   /** ID of the menu */
   Id: number;
-  /** Title of the menu, e.g. `Home` */
+  /** Title of the menu */
   Title: string;
   /** Icon source of the menu, e.g. `md-home` */
   IconSource: string;
@@ -186,9 +186,9 @@ export type ApiNewsItem = {
   Title: string;
   /** Body of the news item */
   Body: ApiNewsItemBody;
-  /** Start date of the news item in `YYYY-MM-DDTHH:mm:ssZ` format, e.g. `2026-12-01T12:30:00Z` */
+  /** Start date of the news item in `YYYY-MM-DDTHH:mm:ssZ` format */
   StartDate: string;
-  /** End date of the news item in `YYYY-MM-DDTHH:mm:ssZ` format, e.g. `2026-12-01T12:30:00Z` */
+  /** End date of the news item in `YYYY-MM-DDTHH:mm:ssZ` format */
   EndDate: string | null;
   /** Whether the news item is global (not sure) */
   IsGlobal: boolean;
@@ -196,11 +196,11 @@ export type ApiNewsItem = {
   IsPublished: boolean;
   /** Who created the news item */
   CreatedBy: number;
-  /** When the news item was created in `YYYY-MM-DDTHH:mm:ssZ` format, e.g. `2026-12-01T12:30:00Z` */
+  /** When the news item was created in `YYYY-MM-DDTHH:mm:ssZ` format */
   CreatedDate: string;
   /** Who last modified the news item */
   LastModifiedBy: number | null;
-  /** When the news item was last modified in `YYYY-MM-DDTHH:mm:ssZ` format, e.g. `2026-12-01T12:30:00Z` */
+  /** When the news item was last modified in `YYYY-MM-DDTHH:mm:ssZ` format */
   LastModifiedDate: string;
   /** Whether the news item is only shown in course offerings (not sure where it's used) */
   ShowOnlyInCourseOfferings: boolean;
@@ -213,4 +213,93 @@ export type ApiNewsItemBody = {
   Text: string;
   /** The HTML content of the news item */
   Html: string;
+};
+
+/** Returned by `/api/TimeTable/GetTimeTable/Student/<school id>/<date>/<date>` */
+export type ApiSchoolTimetable = {
+  /** List of courses on the timetable */
+  CourseTable: ApiCourseTable[];
+  /** List of planner types */
+  PlannerTypes: ApiPlannerTypes[];
+  /** Base exception string (not sure what it is) */
+  BaseExceptionString: string;
+  /** Status code of the timetable */
+  StatusCode: number;
+  /** Message of the timetable */
+  Message: unknown;
+  /** Whether the timetable has an error */
+  HasError: boolean;
+};
+
+export type ApiCourseTable = {
+  /** Information of the course */
+  StudentCourse: ApiStudentCourse;
+  /** Student number of the student */
+  StudentNumber: string;
+  /** Course key of the course */
+  CourseKey: string;
+  /** List of attached planners (empty on mine) */
+  AttachedPlanners: unknown[];
+  /** Base exception string */
+  BaseExceptionString: string;
+  /** Status code of the course */
+  StatusCode: number;
+  /** Message of the course */
+  Message: unknown;
+  /** Whether the course has an error */
+  HasError: boolean;
+};
+
+export type ApiStudentCourse = {
+  /** Class code of the course */
+  ClassCode: string;
+  /** Period of the course */
+  Period: string;
+  /** Block of the course (null on mine) */
+  Block: unknown;
+  /** Teacher name of the course */
+  TeacherName: string;
+  /** Room number of the course */
+  RoomNo: string;
+  /** School code of the course */
+  SchoolCode: string;
+  /** Date of the course in `YYYY-MM-DDTHH:mm:ss` format */
+  Date: string;
+  /** Cycle day of the course */
+  CycleDay: number;
+  /** Start time of the course in `YYYY-MM-DDTHH:mm:ss` format */
+  StartTime: string;
+  /** End time of the course in `YYYY-MM-DDTHH:mm:ss` format */
+  EndTime: string;
+  /** Class name of the course */
+  ClassName: string;
+  /** Teacher email of the course */
+  TeacherEmail: string;
+  /** Semester of the course */
+  Semester: number;
+  /** Term of the course */
+  Term: number;
+  /** Timeline of the course */
+  Timeline: string;
+  /** Year track of the course (null on mine) */
+  SchoolYearTrack: unknown;
+};
+
+export type ApiPlannerTypes = {
+  /** ID of the planner type */
+  TypeId: number;
+  /** Name of the planner type */
+  TypeName: string;
+  /** Key of the planner type */
+  TypeKey: string;
+  /** Colour code (in Hex) of the planner type */
+  TypeHexCode: string;
+  /** Icon text of the planner type */
+  TypeIconText: string;
+  /** Feature ID of the planner type */
+  FeatureId: number;
+  /** Whether the planner type is active */
+  IsActive: boolean;
+  /** Display order of the planner type */
+  DisplayOrder: number;
 };

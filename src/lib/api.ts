@@ -2,13 +2,14 @@ import {
   API_BASE_URL,
   CLIENT_ID,
   GET_SCHOOL_ANNOUNCEMENTS_PATH,
+  GET_SCHOOL_TIMETABLE_PATH,
   GET_USER_INFO_PATH,
   SIGN_IN_PATH,
   SIGN_OUT_PATH,
 } from "@/constants/api-config";
 import { normalizeBirthDate, stripLeadingZeros } from "@/lib/utils";
-import { ApiAnnouncement, ApiUserInfo } from "@/types/api";
-import { SchoolNews } from "@/types/school";
+import { ApiAnnouncement, ApiSchoolTimetable, ApiUserInfo } from "@/types/api";
+import { SchoolCourse, SchoolNews } from "@/types/school";
 import { UserInfo } from "@/types/user";
 
 export async function signIn(username: string, password: string): Promise<string> {
@@ -146,4 +147,48 @@ export async function getSchoolNews(
   });
 
   return schoolNews;
+}
+
+export async function getRawSchoolTimetable(
+  token: string,
+  schoolCode: string,
+  date: string,
+): Promise<ApiSchoolTimetable> {
+  const response = await fetch(API_BASE_URL + GET_SCHOOL_TIMETABLE_PATH(schoolCode, date), {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "X-Client-App-Info": CLIENT_ID,
+    },
+  });
+
+  if (!response.ok) {
+    throw new Error(`Failed to get school timetable: ${response.status}`);
+  }
+
+  const data: ApiSchoolTimetable = await response.json();
+  return data;
+}
+
+export async function getSchoolTimetable(
+  token: string,
+  schoolCode: string,
+  date: string,
+): Promise<SchoolCourse[]> {
+  const apiSchoolTimetable = await getRawSchoolTimetable(token, schoolCode, date);
+
+  const timetable = apiSchoolTimetable.CourseTable.map((course) => {
+    const studentCourse = course.StudentCourse;
+    return {
+      className: studentCourse.ClassName,
+      classCode: studentCourse.ClassCode,
+      period: studentCourse.Period,
+      roomNumber: studentCourse.RoomNo,
+      teacherName: studentCourse.TeacherName,
+      startTime: studentCourse.StartTime,
+      endTime: studentCourse.EndTime,
+    };
+  });
+
+  return timetable;
 }

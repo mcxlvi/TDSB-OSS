@@ -9,3 +9,6 @@ export const GET_USER_INFO_PATH = "/api/Account/GetUserInfo";
 
 export const GET_SCHOOL_ANNOUNCEMENTS_PATH = (schoolCode: string, start: number, end: number) =>
   `/api/Announcement/D2L/GetNews/${schoolCode}/filter/Published/skip/${start}/take/${end}/sort/0`;
+
+export const GET_SCHOOL_TIMETABLE_PATH = (schoolCode: string, date: string) =>
+  `/api/TimeTable/GetTimeTable/Student/${schoolCode}/${date}/${date}`;
