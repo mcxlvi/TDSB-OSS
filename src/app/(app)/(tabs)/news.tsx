@@ -1,10 +1,10 @@
 import { Host, List, NavigationStack, Section, Text, VStack } from "@expo/ui/swift-ui";
 import { font, listSectionSpacing, navigationTitle } from "@expo/ui/swift-ui/modifiers";
+import { useQuery } from "@tanstack/react-query";
 
 import { useSession } from "@/auth/session-context";
 import { useUserInfo } from "@/hooks/useUserInfo";
 import { getSchoolNews } from "@/lib/api";
-import { useQuery } from "@tanstack/react-query";
 
 export default function News() {
   const { session } = useSession();
