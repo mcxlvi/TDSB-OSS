@@ -2,7 +2,7 @@ import { Host, List, Section, Text, VStack } from "@expo/ui/swift-ui";
 import { font, listSectionSpacing } from "@expo/ui/swift-ui/modifiers";
 import { useQuery } from "@tanstack/react-query";
 
-import { useSession } from "@/auth/session-context";
+import { useSession } from "@/hooks/useSession";
 import { useUserInfo } from "@/hooks/useUserInfo";
 import { getSchoolTimetable } from "@/lib/api";
 import { convertDateToDDMMYYYY, convertDateToLocalHourMinute } from "@/lib/utils";

@@ -2,8 +2,8 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from "expo-router";
 import { useColorScheme } from "react-native";
 
-import { SessionProvider, useSession } from "@/auth/session-context";
 import SplashScreenController from "@/components/splash-screen-controller";
+import { SessionProvider, useSession } from "@/hooks/useSession";
 
 const queryClient = new QueryClient();
 

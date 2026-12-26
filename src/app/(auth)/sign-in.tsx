@@ -1,18 +1,10 @@
-import { Button, Form, Host, Section, SecureField, Text, TextField } from "@expo/ui/swift-ui";
-import {
-  buttonStyle,
-  controlSize,
-  font,
-  frame,
-  glassEffect,
-  listRowBackground,
-  listRowInsets,
-  padding,
-  textContentType,
-} from "@expo/ui/swift-ui/modifiers";
+import { Form, Host, Section } from "@expo/ui/swift-ui";
 import { useState } from "react";
 
-import { useSession } from "@/auth/session-context";
+import GlassButton from "@/components/glass-button";
+import GlassSecureField from "@/components/glass-secure-field";
+import GlassTextField from "@/components/glass-text-field";
+import { useSession } from "@/hooks/useSession";
 
 export default function SignIn() {
   const { signIn } = useSession();
@@ -24,45 +16,18 @@ export default function SignIn() {
     <Host style={{ flex: 1 }}>
       <Form>
         <Section title="Your Student ID">
-          <TextField
-            modifiers={[
-              padding({ horizontal: 20, vertical: 14 }),
-              glassEffect({ glass: { variant: "regular" }, shape: "capsule" }),
-              listRowBackground("#00000000"),
-              listRowInsets({ top: 0, leading: 0, trailing: 0, bottom: 0 }),
-              textContentType("username"),
-            ]}
-            placeholder="Student ID"
-            onTextChange={setUsername}
-          />
+          <GlassTextField placeholder="Student ID" onTextChange={setUsername} />
         </Section>
         <Section title="Your Password">
-          <SecureField
-            modifiers={[
-              padding({ horizontal: 20, vertical: 14 }),
-              glassEffect({ glass: { variant: "regular" }, shape: "capsule" }),
-              listRowBackground("#00000000"),
-              listRowInsets({ top: 0, leading: 0, trailing: 0, bottom: 0 }),
-              textContentType("password"),
-            ]}
-            placeholder="Password"
-            onTextChange={setPassword}
-          />
+          <GlassSecureField placeholder="Password" onTextChange={setPassword} />
         </Section>
         <Section>
-          <Button
-            modifiers={[
-              buttonStyle("glassProminent"),
-              controlSize("large"),
-              listRowInsets({ top: 0, leading: 0, trailing: 0, bottom: 0 }),
-            ]}
+          <GlassButton
             onPress={async () => {
               await signIn(username, password);
-            }}>
-            <Text modifiers={[frame({ maxWidth: Infinity }), font({ weight: "bold" })]}>
-              Sign In
-            </Text>
-          </Button>
+            }}
+            label="Sign In"
+          />
         </Section>
       </Form>
     </Host>

@@ -1,6 +1,6 @@
 import { Button, Host, List } from "@expo/ui/swift-ui";
 
-import { useSession } from "@/auth/session-context";
+import { useSession } from "@/hooks/useSession";
 
 export default function More() {
   const { signOut } = useSession();

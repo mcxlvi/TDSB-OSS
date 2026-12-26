@@ -2,7 +2,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { createContext, use, type PropsWithChildren } from "react";
 
 import { signIn, signOut } from "@/lib/api";
-import { useStorageState } from "@/lib/useStorageState";
+import { useStorageState } from "@/hooks/useStorageState";
 
 const AuthContext = createContext<{
   signIn: (username: string, password: string) => Promise<void>;

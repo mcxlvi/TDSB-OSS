@@ -1,6 +1,6 @@
 import { Stack } from "expo-router";
 
-import { headerOptions } from "@/constants/screen";
+import { headerOptions } from "@/constants/screen-config";
 
 export default function AppLayout() {
   return (
