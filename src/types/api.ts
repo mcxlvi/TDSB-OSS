@@ -1,4 +1,4 @@
-// My types mapping of the API with the help of https://github.com/Badbird5907/TDSB-Connects-API/wiki
+// My API types mapping with the help of https://github.com/Badbird5907/TDSB-Connects-API/wiki
 
 /** Returned by `/api/Account/GetUserInfo` */
 export type ApiUserInfo = {
