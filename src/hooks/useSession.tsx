@@ -1,8 +1,8 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { createContext, use, type PropsWithChildren } from "react";
 
-import { signIn, signOut } from "@/lib/api";
 import { useStorageState } from "@/hooks/useStorageState";
+import { ApiError, getUserInfo, signIn, signOut } from "@/lib/api";
 
 const AuthContext = createContext<{
   signIn: (username: string, password: string) => Promise<void>;
@@ -29,6 +29,13 @@ export function SessionProvider({ children }: PropsWithChildren) {
       value={{
         signIn: async (username, password) => {
           const token = await signIn(username, password);
+          const userInfo = await getUserInfo(token);
+
+          // idk how teacher accounts work
+          if (!userInfo.isStudent) {
+            throw new ApiError("Unsupported account type.");
+          }
+
           setSession(token);
         },
         signOut: async () => {
