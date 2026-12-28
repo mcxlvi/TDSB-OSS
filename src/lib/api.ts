@@ -12,22 +12,33 @@ import { ApiAnnouncement, ApiSchoolTimetable, ApiUserInfo } from "@/types/api";
 import { SchoolCourse, SchoolNews } from "@/types/school";
 import { UserInfo } from "@/types/user";
 
+export class ApiError extends Error {}
+
 export async function signIn(username: string, password: string): Promise<string> {
-  const response = await fetch(API_BASE_URL + SIGN_IN_PATH, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/x-www-form-urlencoded",
-      "X-Client-App-Info": CLIENT_ID,
-    },
-    body: new URLSearchParams({
-      grant_type: "password",
-      username,
-      password,
-    }).toString(),
-  });
+  let response: Response;
+
+  try {
+    response = await fetch(API_BASE_URL + SIGN_IN_PATH, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded",
+        "X-Client-App-Info": CLIENT_ID,
+      },
+      body: new URLSearchParams({
+        grant_type: "password",
+        username,
+        password,
+      }).toString(),
+    });
+  } catch (error) {
+    throw new ApiError("Unable to connect. Please check your internet connection and try again.");
+  }
 
   if (!response.ok) {
-    throw new Error(`Failed to sign in: ${response.status}`);
+    if (response.status === 401) throw new ApiError("Invalid student ID or password.");
+    if (response.status === 429) throw new ApiError("Too many attempts. Please try again later.");
+    if (response.status >= 500) throw new ApiError("Server error. Please try again later.");
+    throw new ApiError(`Failed to sign in (error ${response.status})`);
   }
 
   const data = await response.json();
