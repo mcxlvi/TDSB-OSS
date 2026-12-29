@@ -1,12 +1,9 @@
 import { useQuery, type UseQueryResult } from "@tanstack/react-query";
 
-import { useSession } from "@/hooks/useSession";
 import { getUserInfo } from "@/lib/api";
 import type { UserInfo } from "@/types/user";
 
-export function useUserInfo(): UseQueryResult<UserInfo, Error> {
-  const { session } = useSession();
-
+export function useUserInfo(session: string | null | undefined): UseQueryResult<UserInfo, Error> {
   return useQuery({
     queryKey: ["userInfo"],
     queryFn: async () => {

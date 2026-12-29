@@ -1,34 +1,25 @@
 import { Host, List, Section, Text, VStack } from "@expo/ui/swift-ui";
 import { font, listSectionSpacing } from "@expo/ui/swift-ui/modifiers";
-import { useQuery } from "@tanstack/react-query";
 
+import { useSchoolTimetable } from "@/hooks/useSchoolTimetable";
 import { useSession } from "@/hooks/useSession";
 import { useUserInfo } from "@/hooks/useUserInfo";
-import { getSchoolTimetable } from "@/lib/api";
 import { convertDateToDDMMYYYY, convertDateToLocalHourMinute } from "@/lib/utils";
 
 export default function Timetable() {
+  const today = convertDateToDDMMYYYY(new Date());
+
   const { session } = useSession();
-  const userInfoQuery = useUserInfo();
+  const userInfoQuery = useUserInfo(session);
   const userInfo = userInfoQuery.data;
-
-  const date = convertDateToDDMMYYYY(new Date());
-
-  const { data } = useQuery({
-    queryKey: ["schoolTimetable", userInfo?.userId, userInfo?.schoolCode, date],
-    queryFn: async () => {
-      if (!session || !userInfo?.schoolCode)
-        throw new Error("Not signed in or user has no schools.");
-      return getSchoolTimetable(session, userInfo.schoolCode, date);
-    },
-    enabled: !!session && !!userInfo?.schoolCode,
-  });
+  const schoolTimetableQuery = useSchoolTimetable(session, userInfo, today);
+  const courses = schoolTimetableQuery.data;
 
   return (
     <Host style={{ flex: 1 }}>
       <List modifiers={[listSectionSpacing("compact")]}>
-        {data?.length === 0 && <Text>No classes today.</Text>}
-        {data?.map((course) => {
+        {courses?.length === 0 && <Text>No classes today.</Text>}
+        {courses?.map((course) => {
           const startTime = convertDateToLocalHourMinute(new Date(course.startTime), true);
           const endTime = convertDateToLocalHourMinute(new Date(course.endTime), true);
 

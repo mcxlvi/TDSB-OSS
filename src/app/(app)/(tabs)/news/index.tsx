@@ -1,30 +1,21 @@
 import { Host, List, Section, Text, VStack } from "@expo/ui/swift-ui";
 import { font, listSectionSpacing } from "@expo/ui/swift-ui/modifiers";
-import { useQuery } from "@tanstack/react-query";
 
+import { useSchoolNews } from "@/hooks/useSchoolNews";
 import { useSession } from "@/hooks/useSession";
 import { useUserInfo } from "@/hooks/useUserInfo";
-import { getSchoolNews } from "@/lib/api";
 
 export default function News() {
   const { session } = useSession();
-  const userInfoQuery = useUserInfo();
+  const userInfoQuery = useUserInfo(session);
   const userInfo = userInfoQuery.data;
-
-  const { data } = useQuery({
-    queryKey: ["schoolNews", userInfo?.userId, userInfo?.schoolCode],
-    queryFn: async () => {
-      if (!session || !userInfo?.schoolCode)
-        throw new Error("Not signed in or user has no schools.");
-      return getSchoolNews(session, userInfo.schoolCode, 0, 10);
-    },
-    enabled: !!session && !!userInfo?.schoolCode,
-  });
+  const schoolNewsQuery = useSchoolNews(session, userInfo);
+  const schoolNews = schoolNewsQuery.data;
 
   return (
     <Host style={{ flex: 1 }}>
       <List modifiers={[listSectionSpacing("compact")]}>
-        {data?.map((newsItem) => (
+        {schoolNews?.map((newsItem) => (
           <Section key={newsItem.title}>
             <VStack alignment="leading" spacing={8}>
               <Text modifiers={[font({ textStyle: "headline" })]}>{newsItem.title}</Text>
