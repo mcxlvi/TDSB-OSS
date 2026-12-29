@@ -12,7 +12,11 @@ export default function Home() {
   const today = convertDateToDDMMYYYY(new Date());
 
   const { session } = useSession();
-  const { data: userInfo } = useUserInfo(session);
+  const {
+    data: userInfo,
+    isLoading: isUserInfoLoading,
+    error: userInfoError,
+  } = useUserInfo(session);
   const {
     data: schoolNews,
     isLoading: isSchoolNewsLoading,
@@ -28,6 +32,8 @@ export default function Home() {
   return (
     <Host style={{ flex: 1 }}>
       <List>
+        {isUserInfoLoading && <LoadingText />}
+        {userInfoError && <Text>Something went wrong loading user information.</Text>}
         <Section title="Today's Classes">
           {isSchoolTimetableLoading && <LoadingText />}
           {schoolTimetableError && <Text>Something went wrong.</Text>}

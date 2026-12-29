@@ -1,6 +1,7 @@
 import { Host, List, Section, Text, VStack } from "@expo/ui/swift-ui";
 import { font, listSectionSpacing } from "@expo/ui/swift-ui/modifiers";
 
+import LoadingText from "@/components/loading-text";
 import { useSchoolTimetable } from "@/hooks/useSchoolTimetable";
 import { useSession } from "@/hooks/useSession";
 import { useUserInfo } from "@/hooks/useUserInfo";
@@ -10,16 +11,24 @@ export default function Timetable() {
   const today = convertDateToDDMMYYYY(new Date());
 
   const { session } = useSession();
-  const userInfoQuery = useUserInfo(session);
-  const userInfo = userInfoQuery.data;
-  const schoolTimetableQuery = useSchoolTimetable(session, userInfo, today);
-  const courses = schoolTimetableQuery.data;
+  const {
+    data: userInfo,
+    isLoading: isUserInfoLoading,
+    error: userInfoError,
+  } = useUserInfo(session);
+  const {
+    data: timetable,
+    isLoading: isTimetableLoading,
+    error: timetableError,
+  } = useSchoolTimetable(session, userInfo, today);
 
   return (
     <Host style={{ flex: 1 }}>
       <List modifiers={[listSectionSpacing("compact")]}>
-        {courses?.length === 0 && <Text>No classes today.</Text>}
-        {courses?.map((course) => {
+        {isUserInfoLoading || (isTimetableLoading && <LoadingText />)}
+        {(userInfoError || timetableError) && <Text>Something went wrong.</Text>}
+        {timetable?.length === 0 && <Text>No classes today.</Text>}
+        {timetable?.map((course) => {
           const startTime = convertDateToLocalHourMinute(new Date(course.startTime), true);
           const endTime = convertDateToLocalHourMinute(new Date(course.endTime), true);
 
