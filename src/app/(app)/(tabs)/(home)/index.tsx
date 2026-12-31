@@ -1,4 +1,11 @@
-import { Button, Host, List, Section, Text } from "@expo/ui/swift-ui";
+import { Button, Host, HStack, Image, List, Section, Spacer, Text } from "@expo/ui/swift-ui";
+import {
+  buttonStyle,
+  contentShape,
+  font,
+  foregroundStyle,
+  shapes,
+} from "@expo/ui/swift-ui/modifiers";
 import { useRouter } from "expo-router";
 
 import LoadingText from "@/components/loading-text";
@@ -48,7 +55,22 @@ export default function Home() {
           {isSchoolNewsLoading && <LoadingText />}
           {schoolNewsError && <Text>Something went wrong.</Text>}
           {schoolNews?.slice(0, 3).map((news) => (
-            <Text key={news.title}>{news.title}</Text>
+            <Button
+              key={news.title}
+              modifiers={[buttonStyle("plain")]}
+              onPress={() => router.push("/news")}>
+              <HStack modifiers={[contentShape(shapes.rectangle())]}>
+                <Text>{news.title}</Text>
+                <Spacer />
+                <Image
+                  systemName="chevron.right"
+                  modifiers={[
+                    foregroundStyle({ type: "hierarchical", style: "tertiary" }),
+                    font({ size: 13, weight: "semibold" }),
+                  ]}
+                />
+              </HStack>
+            </Button>
           ))}
           <Button label="See All" onPress={() => router.push("/news")} />
         </Section>
