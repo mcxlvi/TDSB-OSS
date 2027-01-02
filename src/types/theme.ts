@@ -1,0 +1,21 @@
+export type AppTheme = {
+  background: string;
+  backgroundSecondary: string;
+  backgroundMuted: string;
+  foreground: string;
+  foregroundSecondary: string;
+  foregroundMuted: string;
+  card: string;
+  cardForeground: string;
+  border: string;
+  input: string;
+  ring: string;
+  primary: string;
+  primaryForeground: string;
+  secondary: string;
+  secondaryForeground: string;
+  success: string;
+  warning: string;
+  error: string;
+  info: string;
+};

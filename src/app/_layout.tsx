@@ -1,15 +1,31 @@
 import { useReactQueryDevTools } from "@dev-plugins/react-query";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from "expo-router";
+import { DefaultTheme, Stack, type Theme, ThemeProvider } from "expo-router";
 import { useColorScheme } from "react-native";
 
 import SplashScreenController from "@/components/splash-screen-controller";
+import { appTheme } from "@/constants/theme";
 import { SessionProvider, useSession } from "@/hooks/useSession";
 
 const queryClient = new QueryClient({ defaultOptions: { queries: { staleTime: 5 * 60 * 1000 } } });
 
 export default function RootLayout() {
-  const theme = useColorScheme() === "dark" ? DarkTheme : DefaultTheme;
+  const colourScheme = useColorScheme() === "dark" ? "dark" : "light";
+
+  const theme: Theme = {
+    fonts: {
+      ...DefaultTheme.fonts,
+    },
+    colors: {
+      background: appTheme[colourScheme].background,
+      border: appTheme[colourScheme].border,
+      card: appTheme[colourScheme].card,
+      notification: appTheme[colourScheme].info,
+      primary: appTheme[colourScheme].primary,
+      text: appTheme[colourScheme].foreground,
+    },
+    dark: colourScheme === "dark",
+  };
 
   useReactQueryDevTools(queryClient);
 
