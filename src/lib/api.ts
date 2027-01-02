@@ -30,7 +30,7 @@ export async function signIn(username: string, password: string): Promise<string
         password,
       }).toString(),
     });
-  } catch (error) {
+  } catch {
     throw new ApiError("Unable to connect. Please check your internet connection and try again.");
   }
 
