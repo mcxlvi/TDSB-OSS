@@ -1,7 +1,9 @@
-import { Host, List, Section, Text, VStack } from "@expo/ui/swift-ui";
+import { Section, Text, VStack } from "@expo/ui/swift-ui";
 import { font, listSectionSpacing } from "@expo/ui/swift-ui/modifiers";
 
 import LoadingText from "@/components/loading-text";
+import ThemedHost from "@/components/themed-host";
+import ThemedList from "@/components/themed-list";
 import { useSchoolNews } from "@/hooks/useSchoolNews";
 import { useSession } from "@/hooks/useSession";
 import { useUserInfo } from "@/hooks/useUserInfo";
@@ -20,8 +22,8 @@ export default function News() {
   } = useSchoolNews(session, userInfo);
 
   return (
-    <Host style={{ flex: 1 }}>
-      <List modifiers={[listSectionSpacing("compact")]}>
+    <ThemedHost>
+      <ThemedList modifiers={[listSectionSpacing("compact")]}>
         {(isUserInfoLoading || isSchoolNewsLoading) && <LoadingText />}
         {(userInfoError || schoolNewsError) && <Text>Something went wrong.</Text>}
         {schoolNews?.map((newsItem) => (
@@ -33,7 +35,7 @@ export default function News() {
             </VStack>
           </Section>
         ))}
-      </List>
-    </Host>
+      </ThemedList>
+    </ThemedHost>
   );
 }

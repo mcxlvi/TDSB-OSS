@@ -1,7 +1,9 @@
-import { Host, List, Section, Text, VStack } from "@expo/ui/swift-ui";
+import { Section, Text, VStack } from "@expo/ui/swift-ui";
 import { font, listSectionSpacing } from "@expo/ui/swift-ui/modifiers";
 
 import LoadingText from "@/components/loading-text";
+import ThemedHost from "@/components/themed-host";
+import ThemedList from "@/components/themed-list";
 import { useSchoolTimetable } from "@/hooks/useSchoolTimetable";
 import { useSession } from "@/hooks/useSession";
 import { useUserInfo } from "@/hooks/useUserInfo";
@@ -23,8 +25,8 @@ export default function Timetable() {
   } = useSchoolTimetable(session, userInfo, today);
 
   return (
-    <Host style={{ flex: 1 }}>
-      <List modifiers={[listSectionSpacing("compact")]}>
+    <ThemedHost>
+      <ThemedList modifiers={[listSectionSpacing("compact")]}>
         {isUserInfoLoading || (isTimetableLoading && <LoadingText />)}
         {(userInfoError || timetableError) && <Text>Something went wrong.</Text>}
         {timetable?.length === 0 && <Text>No classes today.</Text>}
@@ -49,7 +51,7 @@ export default function Timetable() {
             </Section>
           );
         })}
-      </List>
-    </Host>
+      </ThemedList>
+    </ThemedHost>
   );
 }

@@ -1,4 +1,4 @@
-import { Button, Host, HStack, Image, List, Section, Spacer, Text } from "@expo/ui/swift-ui";
+import { Button, HStack, Image, Section, Spacer, Text } from "@expo/ui/swift-ui";
 import {
   buttonStyle,
   contentShape,
@@ -9,6 +9,8 @@ import {
 import { useRouter } from "expo-router";
 
 import LoadingText from "@/components/loading-text";
+import ThemedHost from "@/components/themed-host";
+import ThemedList from "@/components/themed-list";
 import { useSchoolNews } from "@/hooks/useSchoolNews";
 import { useSchoolTimetable } from "@/hooks/useSchoolTimetable";
 import { useSession } from "@/hooks/useSession";
@@ -37,8 +39,8 @@ export default function Home() {
   const router = useRouter();
 
   return (
-    <Host style={{ flex: 1 }}>
-      <List>
+    <ThemedHost>
+      <ThemedList>
         {isUserInfoLoading && <LoadingText />}
         {userInfoError && <Text>Something went wrong loading user information.</Text>}
         <Section title="Today's Classes">
@@ -74,7 +76,7 @@ export default function Home() {
           ))}
           <Button label="See All" onPress={() => router.push("/news")} />
         </Section>
-      </List>
-    </Host>
+      </ThemedList>
+    </ThemedHost>
   );
 }

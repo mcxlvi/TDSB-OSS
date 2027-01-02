@@ -1,4 +1,4 @@
-import { Form, Host, ProgressView, Section, Text, type SecureFieldRef } from "@expo/ui/swift-ui";
+import { ProgressView, Section, Text, type SecureFieldRef } from "@expo/ui/swift-ui";
 import {
   controlSize,
   disabled,
@@ -13,6 +13,8 @@ import { useRef, useState } from "react";
 import GlassButton from "@/components/glass-button";
 import GlassSecureField from "@/components/glass-secure-field";
 import GlassTextField from "@/components/glass-text-field";
+import ThemedForm from "@/components/themed-form";
+import ThemedHost from "@/components/themed-host";
 import { useSession } from "@/hooks/useSession";
 import { ApiError } from "@/lib/api";
 
@@ -47,8 +49,8 @@ export default function SignIn() {
   };
 
   return (
-    <Host style={{ flex: 1 }}>
-      <Form>
+    <ThemedHost>
+      <ThemedForm>
         <Section title="Your Student ID">
           <GlassTextField
             placeholder="Student ID (9 digits)"
@@ -77,7 +79,7 @@ export default function SignIn() {
             />
           </GlassButton>
         </Section>
-      </Form>
-    </Host>
+      </ThemedForm>
+    </ThemedHost>
   );
 }
