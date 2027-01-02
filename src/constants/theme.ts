@@ -1,12 +1,12 @@
 import { AppTheme } from "@/types/theme";
 
 export const lightTheme: AppTheme = {
-  background: "#ffffff",
+  background: "#f2f2f2",
   backgroundSecondary: "#fdfdfd",
   backgroundMuted: "#a0a0a0",
-  foreground: "#000000",
+  foreground: "#050505",
   foregroundSecondary: "#2d2d2d",
-  foregroundMuted: "#2d2d2d",
+  foregroundMuted: "#101010",
   card: "#ffffff",
   cardForeground: "#0c0c0c",
   border: "#4e4e4e",
